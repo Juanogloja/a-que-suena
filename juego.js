@@ -113,13 +113,26 @@ function next(){
  el.mensaje.textContent='Can your friends recognize more of these sounds?';el.reto.focus();
 }
 function reset(){stopAudio();paso=0;aciertos=0;fin=false;draw(true);}
-async function copy(){
- const texto='Sound Safari: Ecuador · Juano Labs. I guessed '+aciertos+' out of '+retos.length+' soundscapes inspired by Ecuador. Can you beat my score? @diegx_xd_gl';
- try{await navigator.clipboard.writeText(texto);el.mensaje.textContent='Score copied.';}
- catch{el.texto.hidden=false;el.texto.value=texto;el.texto.select();el.mensaje.textContent='Your score is selected and ready to copy.';}
+const publicChallenge='https://juano-labs.juano-xd-gl.chatgpt.site/apps/a-que-suena/';
+function scoreMessage(){
+ return 'I got '+aciertos+'/'+retos.length+' in Sound Safari: Ecuador. Can you beat my score? @diegx_xd_gl';
+}
+async function shareScore(){
+ const text=scoreMessage();
+ const payload={title:'Sound Safari: Ecuador',text,url:publicChallenge};
+ if(typeof navigator.share==='function'){
+  try{await navigator.share(payload);return;}
+  catch(error){if(error?.name==='AbortError')return;}
+ }
+ const message=text+'\n'+publicChallenge;
+ try{await navigator.clipboard.writeText(message);el.mensaje.textContent='Score and challenge link copied.';}
+ catch{
+  el.texto.hidden=false;el.texto.value=message;el.texto.focus();el.texto.select();
+  el.mensaje.textContent='Copy the selected score and link to share.';
+ }
 }
 el.escuchar.addEventListener('click',play);el.parar.addEventListener('click',()=>stopAudio(true));
-el.siguiente.addEventListener('click',next);el.copiar.addEventListener('click',copy);el.reiniciar.addEventListener('click',reset);
+el.siguiente.addEventListener('click',next);el.copiar.addEventListener('click',shareScore);el.reiniciar.addEventListener('click',reset);
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||['TEXTAREA','INPUT'].includes(e.target.tagName))return;
  if(e.key.toLowerCase()==='r'&&!fin){e.preventDefault();play();}
