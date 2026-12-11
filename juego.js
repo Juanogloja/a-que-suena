@@ -1,11 +1,11 @@
 'use strict';
 
 const retos = [
- {id:'olas', opts:['Oleaje en la Costa','Lluvia en la Amazonía','Tren por la Sierra'], ok:0, detalle:'El vaivén grave y la espuma que se disipa imitan olas acercándose a la orilla.'},
- {id:'lluvia', opts:['Fiesta andina','Lluvia en la Amazonía','Mercado de Quito'], ok:1, detalle:'Las gotas forman una lluvia continua, con pequeños croares y trinos entre las pausas.'},
- {id:'mercado', opts:['Mercado de Quito','Tren por la Sierra','Oleaje en la Costa'], ok:0, detalle:'Las voces sin palabras y las bolsas que crujen recrean el movimiento de un mercado.'},
- {id:'tren', opts:['Mercado de Quito','Lluvia en la Amazonía','Tren por la Sierra'], ok:2, detalle:'El traqueteo de las ruedas y el silbato recrean un tren de montaña.'},
- {id:'fiesta', opts:['Oleaje en la Costa','Fiesta andina','Lluvia en la Amazonía'], ok:1, detalle:'La melodía de vientos y el pulso del bombo evocan música festiva andina.'}
+ {id:'olas', opts:['Waves on the coast','Rain in the Amazon','Train through the Andes'], ok:0, detalle:'The low swell and fading hiss imitate waves washing onto the shore.'},
+ {id:'lluvia', opts:['Andean celebration','Rain in the Amazon','Quito market'], ok:1, detalle:'Listen for steady raindrops, with faint croaks and chirps in between.'},
+ {id:'mercado', opts:['Quito market','Train through the Andes','Waves on the coast'], ok:0, detalle:'Wordless chatter and rustling bags recreate the bustle of a market.'},
+ {id:'tren', opts:['Quito market','Rain in the Amazon','Train through the Andes'], ok:2, detalle:'Clattering wheels and a whistle recreate a mountain train.'},
+ {id:'fiesta', opts:['Waves on the coast','Andean celebration','Rain in the Amazon'], ok:1, detalle:'The wind melody and bass drum evoke festive Andean music.'}
 ];
 const $=sel=>document.getElementById(sel);
 const el=Object.fromEntries(['paso','marcador','reto','escuchar','parar','audioestado','opciones','mensaje','siguiente','copiar','reiniciar','texto','seguir'].map(id=>[id,$(id)]));
@@ -57,7 +57,7 @@ function stopAudio(show=false){
  ++solicitud;
  if(audio){audio.onended=null;try{audio.stop();}catch{} audio=null;}
  el.parar.disabled=true;
- if(show)el.audioestado.textContent='Audio detenido.';
+ if(show)el.audioestado.textContent='Audio stopped.';
 }
 async function play(){
  if(fin)return;
@@ -65,7 +65,7 @@ async function play(){
  const peticion=solicitud;
  try{
   const AudioEngine=window.AudioContext||window.webkitAudioContext;
-  if(!AudioEngine)throw new Error('Audio no compatible');
+  if(!AudioEngine)throw new Error('Audio is not supported');
   context ||= new AudioEngine();
   if(context.state==='suspended')await context.resume();
   if(peticion!==solicitud)return;
@@ -76,17 +76,17 @@ async function play(){
   }
   const src=context.createBufferSource();
   src.buffer=cache.get(id);src.connect(context.destination);
-  src.onended=()=>{if(audio===src){audio=null;el.parar.disabled=true;el.audioestado.textContent='Fin de la pista. Puedes escucharla otra vez.';}};
+  src.onended=()=>{if(audio===src){audio=null;el.parar.disabled=true;el.audioestado.textContent='End of the clue. You can play it again.';}};
   src.start();audio=src;iniciado=true;
-  el.parar.disabled=false;el.audioestado.textContent='Reproduciendo: 6 segundos.';
- }catch{el.audioestado.textContent='No se pudo iniciar el audio. Comprueba el volumen o prueba otro navegador.';}
+  el.parar.disabled=false;el.audioestado.textContent='Playing a 6-second clue.';
+ }catch{el.audioestado.textContent='Audio could not start. Check your volume or try a different browser.';}
 }
 function draw(focus=false){
  const n=retos[paso];
  respondido=false;iniciado=false;
- el.paso.textContent='Reto '+(paso+1)+' de '+retos.length;
- el.marcador.textContent=aciertos+(aciertos===1?' acierto':' aciertos');
- el.reto.textContent='Elige el paisaje sonoro';
+ el.paso.textContent='Challenge '+(paso+1)+' of '+retos.length;
+ el.marcador.textContent=aciertos+' correct';
+ el.reto.textContent='Guess the soundscape';
  el.mensaje.textContent='';el.audioestado.textContent='';
  el.escuchar.disabled=false;el.siguiente.hidden=true;el.copiar.hidden=true;el.reiniciar.hidden=true;el.texto.hidden=true;el.seguir.hidden=true;
  el.opciones.replaceChildren(...n.opts.map((op,i)=>{
@@ -96,27 +96,27 @@ function draw(focus=false){
 }
 function answer(i){
  if(respondido||fin)return;
- if(!iniciado){el.mensaje.textContent='Escucha la pista antes de elegir.';el.escuchar.focus();return;}
+ if(!iniciado){el.mensaje.textContent='Play the clue before picking an answer.';el.escuchar.focus();return;}
  const n=retos[paso], correct=i===n.ok;
  respondido=true;if(correct)aciertos++;
- el.marcador.textContent=aciertos+(aciertos===1?' acierto':' aciertos');
+ el.marcador.textContent=aciertos+' correct';
  el.opciones.querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===n.ok)b.classList.add('correct');if(j===i&&!correct)b.classList.add('wrong');});
- el.mensaje.textContent=(correct?'¡Correcto! ':'Era '+n.opts[n.ok]+'. ')+n.detalle;
- el.siguiente.textContent=paso+1===retos.length?'Ver resultado':'Siguiente reto';el.siguiente.hidden=false;el.siguiente.focus();
+ el.mensaje.textContent=(correct?'Correct! ':'The answer was '+n.opts[n.ok]+'. ')+n.detalle;
+ el.siguiente.textContent=paso+1===retos.length?'See score':'Next challenge';el.siguiente.hidden=false;el.siguiente.focus();
 }
 function next(){
  if(!respondido)return;
  stopAudio();
  if(paso+1<retos.length){paso++;draw(true);return;}
- fin=true;el.reto.textContent='Adivinaste '+aciertos+' de '+retos.length;el.paso.textContent='Ronda completa';el.audioestado.textContent='';
+ fin=true;el.reto.textContent='You got '+aciertos+' out of '+retos.length;el.paso.textContent='All challenges complete';el.audioestado.textContent='';
  el.escuchar.disabled=true;el.opciones.replaceChildren();el.siguiente.hidden=true;el.copiar.hidden=false;el.reiniciar.hidden=false;el.seguir.hidden=false;
- el.mensaje.textContent='¿Quién de tus amigos reconoce más sonidos?';el.reto.focus();
+ el.mensaje.textContent='Can your friends recognize more of these sounds?';el.reto.focus();
 }
 function reset(){stopAudio();paso=0;aciertos=0;fin=false;draw(true);}
 async function copy(){
- const texto='¿A qué suena? · Juano Labs. Adiviné '+aciertos+' de '+retos.length+' paisajes sonoros inspirados en Ecuador. ¿Cuántos reconoces tú? @diegx_xd_gl';
- try{await navigator.clipboard.writeText(texto);el.mensaje.textContent='Resultado copiado.';}
- catch{el.texto.hidden=false;el.texto.value=texto;el.texto.select();el.mensaje.textContent='Seleccioné el resultado para que puedas copiarlo.';}
+ const texto='Sound Safari: Ecuador · Juano Labs. I guessed '+aciertos+' out of '+retos.length+' soundscapes inspired by Ecuador. Can you beat my score? @diegx_xd_gl';
+ try{await navigator.clipboard.writeText(texto);el.mensaje.textContent='Score copied.';}
+ catch{el.texto.hidden=false;el.texto.value=texto;el.texto.select();el.mensaje.textContent='Your score is selected and ready to copy.';}
 }
 el.escuchar.addEventListener('click',play);el.parar.addEventListener('click',()=>stopAudio(true));
 el.siguiente.addEventListener('click',next);el.copiar.addEventListener('click',copy);el.reiniciar.addEventListener('click',reset);

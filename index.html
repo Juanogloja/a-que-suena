@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿A qué suena? · Juano Labs</title>
-<link rel="stylesheet" href="app.css">
+<title>Sound Safari: Ecuador · Juano Labs</title>
+<link rel="stylesheet" href="./app.css">
 <style>
 .sound-note{font-size:.9rem}.sound-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.8rem 0}.sound-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;margin:1rem 0}.sound-options button{min-height:3rem;text-align:left}.sound-options .correct{outline:2px solid #19ad84;outline-offset:2px}.sound-options .wrong{outline:2px solid #ec6f85;outline-offset:2px}.sound-options button[disabled]{cursor:default}.sound-share{width:100%;min-height:3.5rem;margin:.7rem 0}.sound-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}button[hidden],section[hidden],textarea[hidden]{display:none}kbd{font:inherit;font-size:.8rem}
 </style>
 <script defer src="juego.js"></script>
 </head>
 <body><main class="shell">
-<header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>¿A qué suena?</h1><p>Escucha una pista y adivina qué ambiente del Ecuador la inspiró.</p></header>
+<header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>Sound Safari: Ecuador</h1><p>Listen to a clue and guess which Ecuadorian setting inspired it.</p></header>
 <section class="panel" aria-labelledby="reto">
-<div class="sound-meta"><span id="paso">Reto 1 de 5</span><strong id="marcador">0 aciertos</strong></div>
-<h2 id="reto" tabindex="-1">Elige el paisaje sonoro</h2>
-<p class="sound-note">Sonidos sintetizados para el juego. Son recreaciones, no grabaciones de los lugares.</p>
-<div class="actions sound-actions"><button type="button" id="escuchar">▶ Escuchar pista</button><button type="button" id="parar" disabled>Detener</button></div>
+<div class="sound-meta"><span id="paso">Challenge 1 of 5</span><strong id="marcador">0 correct</strong></div>
+<h2 id="reto" tabindex="-1">Guess the soundscape</h2>
+<p class="sound-note">These sounds were synthesized for the game. They are recreations, not recordings from the locations.</p>
+<div class="actions sound-actions"><button type="button" id="escuchar">▶ Play clue</button><button type="button" id="parar" disabled>Stop</button></div>
 <p id="audioestado" role="status"></p>
-<div id="opciones" class="field sound-options" aria-label="Opciones"></div>
+<div id="opciones" class="field sound-options" aria-label="Answer choices"></div>
 <p class="result" id="mensaje" role="status" aria-live="polite"></p>
-<div class="actions sound-actions"><button type="button" id="siguiente" hidden>Siguiente reto</button><button type="button" id="copiar" hidden>Copiar resultado</button><button type="button" id="reiniciar" hidden>Volver a jugar</button></div>
-<p id="seguir" hidden><a href="https://www.instagram.com/diegx_xd_gl/" rel="noopener noreferrer" target="_blank">Sigue los próximos retos: @diegx_xd_gl</a></p>
-<textarea readonly class="sound-share" id="texto" aria-label="Resultado para compartir" hidden></textarea>
-<p class="sound-note">Atajos: <kbd>R</kbd> reproduce la pista y <kbd>1</kbd> a <kbd>3</kbd> eligen la respuesta.</p>
+<div class="actions sound-actions"><button type="button" id="siguiente" hidden>Next challenge</button><button type="button" id="copiar" hidden>Copy score</button><button type="button" id="reiniciar" hidden>Play again</button></div>
+<p id="seguir" hidden><a href="https://www.instagram.com/diegx_xd_gl/" rel="noopener noreferrer" target="_blank">Follow for more challenges: @diegx_xd_gl</a></p>
+<textarea readonly class="sound-share" id="texto" aria-label="Score to share" hidden></textarea>
+<p class="sound-note">Keyboard shortcuts: <kbd>R</kbd> plays the clue; <kbd>1</kbd> to <kbd>3</kbd> pick an answer.</p>
 </section>
 </main></body></html>

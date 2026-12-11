@@ -1,17 +1,11 @@
-# ¿A qué suena?
+# Sound Safari: Ecuador
 
-Un juego con paisajes sonoros sintetizados, inspirados en Ecuador. No son grabaciones de los lugares.
+Guess five recreated Ecuador-inspired soundscapes. Play the clue, choose an answer, and share your score. The sounds are recreations, not field recordings.
 
-[Probar la demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/a-que-suena/index.html) · [Ver Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/a-que-suena/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
 
-## Cómo usarlo
+## Run it locally
 
-Pulsa **Escuchar pista**, elige una de las tres opciones y pasa al siguiente reto. Al completar los cinco retos puedes copiar el resultado.
+From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
 
-## Cómo ejecutarlo
-
-Sirve esta carpeta con cualquier servidor de archivos estáticos y abre index.html. Por ejemplo, ejecuta python -m http.server 8000 desde esta carpeta y abre http://localhost:8000. No hay paso de compilación ni dependencias externas. Si activas GitHub Pages, selecciona la rama principal y la carpeta raíz (/).
-
-## Juano Labs
-
-[Instagram · @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)
+Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.
