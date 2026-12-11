@@ -1,27 +1,92 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sound Safari: Ecuador · Juano Labs</title>
-<link rel="stylesheet" href="./app.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿A qué suena Ecuador? · Juego de sonidos · Juano Labs</title>
+<meta name="description" content="Escucha 8 paisajes sonoros de Ecuador y adivina cuál es. Suma puntos por rapidez, haz racha y reta a tus amigos.">
+<meta property="og:title" content="¿A qué suena Ecuador? 🎧">
+<meta property="og:description" content="8 sonidos, 1 oído. ¿Cuántos adivinas? Reta a tus amigos.">
+<meta property="og:image" content="https://juanogloja.github.io/a-que-suena/assets/og.png">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09080f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+<link rel="stylesheet" href="assets/jl.css">
 <style>
-.sound-note{font-size:.9rem}.sound-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.8rem 0}.sound-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;margin:1rem 0}.sound-options button{min-height:3rem;text-align:left}.sound-options .correct{outline:2px solid #19ad84;outline-offset:2px}.sound-options .wrong{outline:2px solid #ec6f85;outline-offset:2px}.sound-options button[disabled]{cursor:default}.sound-share{width:100%;min-height:3.5rem;margin:.7rem 0}.sound-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}button[hidden],section[hidden],textarea[hidden]{display:none}kbd{font:inherit;font-size:.8rem}
+.stage{max-width:760px;margin-inline:auto}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+.hud div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.7rem .9rem}
+.hud b{display:block;font-size:1.6rem;font-weight:900;letter-spacing:-.04em}
+.hud span{font:700 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.progress{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:1.2rem}
+.progress i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
+.viz{position:relative;height:180px;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at center,rgba(255,61,129,.18),transparent 70%),rgba(0,0,0,.3);border:1px solid var(--line);margin-bottom:1rem}
+.viz canvas{width:100%;height:100%}
+.play{position:absolute;inset:0;margin:auto;width:96px;height:96px;border-radius:50%;border:0;background:var(--grad);color:#1a0d12;font-size:2.2rem;cursor:pointer;box-shadow:0 0 0 0 rgba(255,61,129,.6);animation:ring 2s infinite;transition:transform .2s}
+.play:hover{transform:scale(1.07)}
+.play.playing{animation:none;opacity:.0;pointer-events:none}
+@keyframes ring{70%{box-shadow:0 0 0 26px rgba(255,61,129,0)}100%{box-shadow:0 0 0 0 rgba(255,61,129,0)}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:.7rem;text-align:left;min-height:64px;padding:.8rem 1rem;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:750;transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--line2);transform:translateY(-2px)}
+.opt kbd{font:700 .75rem var(--mono);padding:.2rem .45rem;border-radius:7px;background:var(--card2);border:1px solid var(--line)}
+.opt.ok{background:rgba(62,240,161,.16);border-color:var(--ok)}
+.opt.no{background:rgba(255,93,115,.14);border-color:var(--bad);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.feedback{min-height:3.2rem;margin:1rem 0 .4rem;font-weight:650}
+.feedback b.plus{color:var(--ok)}
+.end{text-align:center}
+.end .emoji{font-size:5rem;line-height:1}
+.rank{font-size:1.4rem;font-weight:850;margin:.3rem 0 1rem}
+.challenge{background:linear-gradient(135deg,rgba(255,61,129,.25),rgba(139,92,255,.25));border:1px solid var(--line2);border-radius:16px;padding:.8rem 1rem;margin-bottom:1rem;font-weight:700;text-align:center}
 </style>
+<script defer src="assets/jl.js"></script>
 <script defer src="juego.js"></script>
 </head>
-<body><main class="shell">
-<header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>Sound Safari: Ecuador</h1><p>Listen to a clue and guess which Ecuadorian setting inspired it.</p></header>
-<section class="panel" aria-labelledby="reto">
-<div class="sound-meta"><span id="paso">Challenge 1 of 5</span><strong id="marcador">0 correct</strong></div>
-<h2 id="reto" tabindex="-1">Guess the soundscape</h2>
-<p class="sound-note">These sounds were synthesized for the game. They are recreations, not recordings from the locations.</p>
-<div class="actions sound-actions"><button type="button" id="escuchar">▶ Play clue</button><button type="button" id="parar" disabled>Stop</button></div>
-<p id="audioestado" role="status"></p>
-<div id="opciones" class="field sound-options" aria-label="Answer choices"></div>
-<p class="result" id="mensaje" role="status" aria-live="polite"></p>
-<div class="actions sound-actions"><button type="button" id="siguiente" hidden>Next challenge</button><button type="button" id="copiar" hidden>Share score</button><button type="button" id="reiniciar" hidden>Play again</button></div>
-<p id="seguir" hidden><a href="https://www.instagram.com/diegx_xd_gl/" rel="noopener noreferrer" target="_blank">Follow for more challenges: @diegx_xd_gl</a></p>
-<textarea readonly class="sound-share" id="texto" aria-label="Score and challenge link to share" hidden></textarea>
-<p class="sound-note">Keyboard shortcuts: <kbd>R</kbd> plays the clue; <kbd>1</kbd> to <kbd>3</kbd> pick an answer.</p>
-</section>
-</main></body></html>
+<body data-repo="a-que-suena">
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker"><i></i> Juego de oído · 8 rondas</span>
+    <h1>¿A qué suena <span class="g">Ecuador</span>?</h1>
+    <p class="lead">Escucha la pista, adivina el lugar. Más rápido = más puntos. Haz racha y reta a tus amigos.</p>
+  </section>
+
+  <section class="stage card" aria-labelledby="pregunta">
+    <p class="challenge" id="reto" hidden></p>
+    <div id="juego">
+      <div class="hud">
+        <div><span>Ronda</span><b id="ronda">1/8</b></div>
+        <div><span>Puntos</span><b id="puntos">0</b></div>
+        <div><span>Racha</span><b id="racha">🔥 0</b></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="barra"></i></div>
+      <h2 class="t" id="pregunta" tabindex="-1">Dale play y escucha con atención</h2>
+      <div class="viz">
+        <canvas id="viz" width="1200" height="360" aria-hidden="true"></canvas>
+        <button class="play" id="play" type="button" aria-label="Reproducir pista (tecla R)">▶</button>
+      </div>
+      <div class="opts" id="opciones" role="group" aria-label="Respuestas"></div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      <div class="row between">
+        <button class="btn sm ghost" id="otra" type="button">↻ Repetir pista</button>
+        <button class="btn p" id="siguiente" type="button" hidden>Siguiente →</button>
+      </div>
+      <p class="dim" style="font-size:.85rem;margin:.8rem 0 0">Atajos: <b>R</b> reproduce · <b>1–4</b> responde · <b>Enter</b> sigue. Los sonidos son recreaciones sintetizadas, no grabaciones.</p>
+    </div>
+
+    <div class="end" id="final" hidden>
+      <div class="emoji pop" id="finEmoji">🏆</div>
+      <p class="l" style="margin-top:1rem">Tu resultado</p>
+      <div class="big-num g" id="finPuntos">0</div>
+      <p class="rank" id="finRango"></p>
+      <p class="muted" id="finDetalle"></p>
+      <div class="row" style="justify-content:center;margin-top:1.2rem">
+        <button class="btn p big" id="historia" type="button">📲 Compartir en historia</button>
+        <button class="btn big" id="retar" type="button">⚔️ Retar a un amigo</button>
+        <button class="btn big ghost" id="otraVez" type="button">↻ Jugar otra vez</button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
